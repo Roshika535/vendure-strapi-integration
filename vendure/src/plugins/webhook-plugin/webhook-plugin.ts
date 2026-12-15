@@ -89,7 +89,7 @@ export class WebhookPlugin implements OnModuleInit {
             .subscribe(async event => {
                 for (const variantPrice of event.entity) {
                     try {
-                        let variantId = variantPrice.variant?.id;
+                        let variantId: string | number | undefined = variantPrice.variant?.id;
 
                         // Resolve the Variant ID from the database
                         // when the event does not contain the relation.
